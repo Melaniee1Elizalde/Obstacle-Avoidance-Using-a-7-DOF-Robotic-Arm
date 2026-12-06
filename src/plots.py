@@ -1,11 +1,12 @@
 import numpy as np                 # brings in numpy to load the saved results
 import matplotlib.pyplot as plt    # brings in matplotlib to draw the plots
 
-# KEY
-# t     = time (s)
-# err   = how far the hand is from where it should be (m)
-# clear = gap between the arm and the ball (m), negative = hitting
-# x     = where the hand actually was, x_d = where it should have been
+# ---------------- KEY: what the variables mean ----------------
+# t     : time (s)
+# err   : how far the hand is from where it should be (m)
+# clear : gap between the arm and the ball (m), negative = hitting
+# x     : where the hand actually was, x_d = where it should have been
+# ----------------------------------------------------------------
 
 # Loads the results that simulate.py saved for each controller
 basic = np.load("results/results_basic.npz")   # loads the basic controller run

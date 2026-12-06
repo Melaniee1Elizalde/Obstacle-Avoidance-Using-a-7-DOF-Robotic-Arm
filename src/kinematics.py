@@ -1,11 +1,12 @@
 # numpy does the matrix and vector math
 import numpy as np
 
-# KEY
-# a, d, alpha = DH numbers for each joint
-# theta       = joint angle
-# T           = 4x4 matrix (rotation + position)
-# frames      = T for every joint, frames[7] is the hand
+# ---------------- KEY: what the variables mean ----------------
+# a, d, alpha : DH numbers for each joint
+# theta       : joint angle
+# T           : 4x4 matrix (rotation + position)
+# frames      : T for every joint, frames[7] is the hand
+# ----------------------------------------------------------------
 
 # Franka Panda DH table (from Franka's docs), rows are the joints, columns are [a, d, alpha].
 # Theta is not used here because it's the moving joint angle, not a fixed link geometry parameter,
@@ -34,7 +35,7 @@ JOINT_UPPER = np.array([2.8973, 1.7628, 2.8973, -0.0698, 2.8973, 3.7525, 2.8973]
 # they are used to check how close the arm is to the ball
 SEGMENTS = [(1, 2, 2), (2, 3, 3), (3, 4, 4), (5, 6, 6), (6, 7, 7)]
 
-# Builds a 4x4 matrix that spins around x by alpha, so rotations and moves can be combined in one matrix multiply.
+# Builds a 4x4 matrix that spins around x by alpha, the rotations and moves can be combined in one matrix multiply.
 def rot_x(alpha):
     c = np.cos(alpha)
     s = np.sin(alpha)
