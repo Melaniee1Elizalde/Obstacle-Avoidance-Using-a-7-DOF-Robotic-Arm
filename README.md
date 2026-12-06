@@ -15,9 +15,8 @@ MuJoCo is only used to simulate and show the robot. No ROS and no robotics libra
 
 ## Demo
 
-| Basic | 7.06 mm | −115.1 mm (collision) |
-| Avoidance | 6.95 mm | +59.8 mm (clear) |
-
+| Basic controller | Avoidance controller |
+|---|---|
 | ![basic](videos/basic.gif) | ![avoid](videos/avoid.gif) |
 
 - Green line: the path the hand should follow (A → B).
@@ -33,8 +32,8 @@ Ball radius 0.10 m, links treated as tubes with radius 0.06 m, move time 5 s.
 
 | Controller | Max tracking error | Min clearance |
 |---|---|---|
-| Basic | RESULT mm | RESULT mm (collision) |
-| Avoidance | RESULT mm | RESULT mm (clear) |
+| Basic | 7.06 mm | −115.1 mm (collision) |
+| Avoidance | 6.95 mm | +59.8 mm (clear) |
 
 ![error and clearance](results/error_and_clearance.png)
 
@@ -128,7 +127,13 @@ WRITE IN YOUR OWN WORDS
 
 ### Verification (`python verify.py`)
 ```
-PASTE YOUR verify.py OUTPUT HERE
+Number of tests: 100
+FK vs MuJoCo -> failures: 0 | worst difference: 3.4865757838134503e-08
+Jacobians vs finite differences -> failures: 0 | worst difference: 2.2600463167599116e-10
+Rank of J: 3 to 3 -> null space has 4 dimensions
+Null space: max |J N| (no damping) = 4.3007969713612605e-15
+Joint nudge of 0.001 rad -> random direction moves the hand 0.3404327872826167 mm on average
+Joint nudge of 0.001 rad -> null-space direction moves the hand 0.00038507696654692885 mm on average
 ```
 
 ---
