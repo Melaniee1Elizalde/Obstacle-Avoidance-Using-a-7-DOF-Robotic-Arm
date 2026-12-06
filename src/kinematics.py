@@ -1,6 +1,12 @@
 # numpy does the matrix and vector math
 import numpy as np
 
+# KEY
+# a, d, alpha = DH numbers for each joint
+# theta       = joint angle
+# T           = 4x4 matrix (rotation + position)
+# frames      = T for every joint, frames[7] is the hand
+
 # Franka Panda DH table (from Franka's docs), rows are the joints, columns are [a, d, alpha].
 # Theta is not used here because it's the moving joint angle, not a fixed link geometry parameter,
 # the live joint angles are passed during kinematics instead of hardcoding them.
