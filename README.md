@@ -1,6 +1,9 @@
 # Obstacle Avoidance Using a 7-DOF Robotic Arm
 
+ The goal of my project is to make a robot arm move its hand from point A to point B along a straight line while keeping the whole arm away from an obstacle. I compare a basic controller, which only follows the path, with a null-space controller that uses the arm's extra joints to move around the obstacle without changing the hand's path. Everything (kinematics, Jacobian and controllers) is written from scratch in Python with NumPy and tested in the MuJoCo simulator.
+
 **Homepage:** https://melaniee1elizalde.github.io/Obstacle-Avoidance-Using-a-7-DOF-Robotic-Arm/
+
 **Code:** https://github.com/Melaniee1Elizalde/Obstacle-Avoidance-Using-a-7-DOF-Robotic-Arm
 
 A Franka Panda arm (7 joints) moves its hand 40 cm in a straight line from **A** to **B**. A ball sits right next to the forearm.
@@ -84,7 +87,7 @@ Both controllers track the line about the same. Only the null-space controller k
 
 **Figure 2.** The hand path seen from the side: desired line (green dashes) and actual paths (red = basic, blue = null-space).
 
-> **In my own words:** _what the plots show, and why both controllers have the same ~7 mm error spike right at the start._
+The clearance plot shows the big difference between the two controllers: the basic controller's clearance drops below zero at about 1.4 s and keeps going down to −115 mm, which means the arm went into the ball, while the null-space controller stays around 60 to 80 mm away the whole time. The tracking error is almost the same for both, therefore avoiding the ball didn't make the hand follow the line worse. Both have the same 7 mm spike at the very start because the path starts moving at full speed right away, but the real motors in MuJoCo need a split second to catch up.
 
 ---
 
@@ -164,7 +167,7 @@ x_d(t) = A + (t/T)(B − A),   ẋ_d = (B − A)/T = (0, 0.08, 0) m/s
 
 **Result:** the hand tracks the line, but the arm touches the ball at about t = 1.4 s and goes 115 mm into it.
 
-> **In my own words:** _1–2 sentences on why the basic controller can't avoid the ball._
+The basic controller focuses only on the hand. The pseudoinverse picks the smallest joint motion that moves the hand along the line, but it has no idea where the elbow or the ball is, therfore the forearm just swings straight into the ball even though the hand stays on the path.
 
 ---
 
@@ -186,7 +189,7 @@ A small extra push also keeps the joints away from their limits.
 
 **Result:** the hand follows the same line, and the arm never gets closer than 59.8 mm to the ball.
 
-> **In my own words:** _1–2 sentences on how the null space lets the arm dodge without moving the hand._
+ The Panda has 7 joints but only 3 are needed to place the hand, so there are 4 extra ways the arm can move without moving the hand at all (the null space). My controller builds a push b that moves every part of the arm that gets too close away from the ball, and (I − J⁺J) filters that push so only the part that doesn't move the hand gets through. That way the elbow swings around the ball while the hand keeps following the same line.
 
 ---
 
