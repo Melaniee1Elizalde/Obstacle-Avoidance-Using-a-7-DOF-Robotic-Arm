@@ -14,8 +14,6 @@ A Franka Panda arm (7 joints) moves its hand 40 cm in a straight line from **A**
 | Hand follows the line? | ✅ yes | ✅ yes |
 | Arm avoids the ball? | ❌ no, hits it (−115.1 mm) | ✅ yes, stays 59.8 mm away |
 
-All kinematics, Jacobians and controllers are written from scratch with NumPy. MuJoCo is only used to simulate and show the robot. No ROS, and no robotics library functions.
-
 ---
 
 ## Contents
@@ -167,7 +165,7 @@ x_d(t) = A + (t/T)(B − A),   ẋ_d = (B − A)/T = (0, 0.08, 0) m/s
 
 **Result:** the hand tracks the line, but the arm touches the ball at about t = 1.4 s and goes 115 mm into it.
 
-The basic controller focuses only on the hand. The pseudoinverse picks the smallest joint motion that moves the hand along the line, but it has no idea where the elbow or the ball is, therfore the forearm just swings straight into the ball even though the hand stays on the path.
+The basic controller focuses only on the hand. The pseudoinverse picks the smallest joint motion that moves the hand along the line, but it has no idea where the elbow or the ball is, therefore the forearm just swings straight into the ball even though the hand stays on the path.
 
 ---
 

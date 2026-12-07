@@ -3,7 +3,7 @@ import numpy as np
 
 # ---------------- KEY: what the variables mean ----------------
 # theta      : the 7 joint angles (rad)
-# theta_dot  : the 7 joint speeds (rad/s),what the controller outputs
+# theta_dot  : the 7 joint speeds (rad/s), what the controller outputs
 # x          : where the hand is (x, y, z in m)
 # x_d        : where the hand should be on the path (desired position)
 # v_d        : how fast the hand should move along the path (desired speed)
@@ -22,7 +22,7 @@ import numpy as np
 # center     : ball center (m), sphere_r = ball radius, link_r = arm tube radius
 # ----------------------------------------------------------------
 
-# the kinematics functions I wrote in kinematics.py called 
+# the kinematics functions I wrote in kinematics.py 
 from kinematics import fk, jacobian, link_distances, min_clearance, JOINT_LOWER, JOINT_UPPER
 
 # Controller settings

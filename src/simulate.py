@@ -122,14 +122,14 @@ with mujoco.viewer.launch_passive(model, data) as viewer:   # opens the MuJoCo w
         mujoco.mj_step(model, data)   # moves the physics forward one time step
         step = step + 1               # counts the step
 
-        # The window is updated every 10 seconds
+        # The window is updated every 10 steps
         if step % 10 == 0:
             viewer.user_scn.ngeom = 0                                     # clears the old lines
             add_line(viewer.user_scn, A, B, [0.1, 0.9, 0.1, 1])           # draws the desired path A to B in green
             for i in range(len(hand_points) - 1):                         # draws the actual hand path in red
                 add_line(viewer.user_scn, hand_points[i], hand_points[i + 1], [0.9, 0.1, 0.1, 1])
             state = "CLEAR" if log_clear[-1] > 0 else "COLLISION"          # picks the status word
-            text = f"{mode} | t = {min(t, duration + 1.0):.2f} s | clearance = {log_clear[-1] * 1000:.1f} mm | {state}"   # builds the text at the bottom
+            text = f"{mode} | t = {min(t, duration + 1.0):.2f} s | clearance = {log_clear[-1] * 1000:.1f} mm | {state}"   # builds the text at the top
             viewer.set_texts((None, None, text, None))                     # shows the text in the window
             viewer.sync()                                                  # refreshes the window
             time.sleep(10 * model.opt.timestep)                            # pauses so it plays at real speed

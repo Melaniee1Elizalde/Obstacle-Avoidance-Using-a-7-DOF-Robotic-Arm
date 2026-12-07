@@ -26,7 +26,7 @@ data = mujoco.MjData(model)                                     # makes the data
 names = ["link1", "link2", "link3", "link4", "link5", "link6", "link7", "hand"]   # MuJoCo names for each body, in the same order as my frames
 
 # MuJoCo's hand body is turned -45 degrees about z compared to my flange frame,
-# therofore this builds that rotation to turn mine the same way before comparing
+# therefore this builds that rotation to turn mine the same way before comparing
 c = np.cos(-np.pi / 4)
 s = np.sin(-np.pi / 4)
 hand_turn = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
