@@ -84,7 +84,7 @@ with mujoco.viewer.launch_passive(model, data) as viewer:   # opens the MuJoCo w
     viewer.cam.distance = 1.4                  # sets how far away the camera is
     viewer.cam.azimuth = 150                   # turns the camera around the robot
     viewer.cam.elevation = -20                 # tilts the camera to look down a bit
-    time.sleep(2)                              # waits 2 seconds before starting so you can get ready to record
+    time.sleep(2)                              # waits 2 seconds before starting
     while viewer.is_running():                 # keeps going until the window is closed
         t = data.time                          # reads the simulation time
         theta = data.qpos[:7].copy()           # reads the 7 joint angles from MuJoCo

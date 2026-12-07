@@ -1,6 +1,6 @@
-# Null-Space Obstacle Avoidance on a 7-DOF Franka Panda
+# Obstacle Avoidance Using a 7-DOF Robotic Arm
 
-**Homepage:** https://melaniee1elizalde.github.io/panda-nullspace-avoidance/
+**Homepage:** https://melaniee1elizalde.github.io/Obstacle-Avoidance-Using-a-7-DOF-Robotic-Arm/
 
 The Panda's hand has to slide 40 cm in a straight line from **A** to **B**, while a ball sits right next to its forearm.
 - **Basic controller:** the hand tracks the line, but the forearm runs straight into the ball.
@@ -8,7 +8,14 @@ The Panda's hand has to slide 40 cm in a straight line from **A** to **B**, whil
 
 | Basic controller (collision) | Null-space controller (clear) |
 |---|---|
-| ![basic](media/basic.gif) | ![avoid](media/avoid.gif) |
+| ![basic](media/basic_view1.gif) | ![avoid](media/avoid_view1.gif) |
+| ![basic](media/basic_view2.gif) | ![avoid](media/avoid_view2.gif) |
+
+**More views of the null-space controller**
+
+| | |
+|---|---|
+| ![avoid view 3](media/avoid_view3.gif) | ![avoid view 4](media/avoid_view4.gif) |
 
 *Green: desired path A→B. Red: actual hand path. The ball turns red while the arm is inside it.*
 
@@ -20,8 +27,8 @@ Ubuntu, or WSL2 with Ubuntu, with nothing installed except Python 3:
 
 ```bash
 sudo apt update && sudo apt install -y git python3-venv
-git clone https://github.com/Melaniee1Elizalde/panda-nullspace-avoidance.git
-cd panda-nullspace-avoidance
+git clone https://github.com/Melaniee1Elizalde/Obstacle-Avoidance-Using-a-7-DOF-Robotic-Arm.git
+cd Obstacle-Avoidance-Using-a-7-DOF-Robotic-Arm
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
